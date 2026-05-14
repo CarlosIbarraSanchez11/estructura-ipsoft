@@ -142,7 +142,8 @@ export default function ModuloInfraestructura({ usuarioLogueado, zonales = mockZ
       </div>
     );
   }
-
+  
+  // Te redirecciona para crear el ambiente desde la zonal
   if (vistaInfra === "crear") {
     
     // Buscamos si lo que escribió el usuario ya existe para sugerirle los hijos
@@ -305,9 +306,6 @@ export default function ModuloInfraestructura({ usuarioLogueado, zonales = mockZ
     );
   }
 
-  // ==========================================
-  // RENDERIZADO 3: VISTA SEDES
-  // ==========================================
   if (vistaInfra === "sedes") {
     // Si entró directo del menú, usa la lista global. Si vino de Zonal, usa las sedes de esa Zonal.
     const listaSedes = sedeSeleccionada ? sedeSeleccionada.sedes : sedes;
@@ -338,9 +336,6 @@ export default function ModuloInfraestructura({ usuarioLogueado, zonales = mockZ
     );
   }
 
-  // ==========================================
-  // RENDERIZADO 4: VISTA PABELLONES
-  // ==========================================
   if (vistaInfra === "pabellones") {
     return (
       <div className="w-full">
@@ -367,9 +362,6 @@ export default function ModuloInfraestructura({ usuarioLogueado, zonales = mockZ
     );
   }
 
-  // ==========================================
-  // RENDERIZADO 5: VISTA PISOS
-  // ==========================================
   if (vistaInfra === "pisos") {
     return (
       <div className="w-full">
@@ -396,9 +388,6 @@ export default function ModuloInfraestructura({ usuarioLogueado, zonales = mockZ
     );
   }
 
-  // ==========================================
-  // RENDERIZADO 6: VISTA AMBIENTES
-  // ==========================================
   if (vistaInfra === "ambientes") {
     return (
       <div className="w-full">
@@ -421,6 +410,5 @@ export default function ModuloInfraestructura({ usuarioLogueado, zonales = mockZ
     );
   }
 
-  // Vista de fallback (seguridad por si el estado se rompe)
   return <div>No se encontró la vista</div>;
 }
