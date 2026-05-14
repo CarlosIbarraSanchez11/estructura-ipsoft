@@ -1,23 +1,17 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  FaUser,
-  FaLock,
-  FaArrowLeft
-} from "react-icons/fa6";
-
+import { ShieldAlert, Mail, Lock, ArrowLeft } from "lucide-react";
 import { users } from "../data/users";
 
 export default function LoginAdmin() {
-
   const navigate = useNavigate();
-
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const iniciarSesion = (e) => {
-
     e.preventDefault();
+    setError("");
 
     const usuarioValido = users.find(
       (user) =>
@@ -26,117 +20,90 @@ export default function LoginAdmin() {
     );
 
     if (usuarioValido) {
-
       localStorage.setItem(
         "usuario",
         JSON.stringify(usuarioValido)
       );
-
       navigate("/dashboard");
-
     } else {
-
-      alert("Credenciales incorrectas");
-
+      setError("Credenciales incorrectas");
     }
-
   };
 
   return (
-
-    <div className="min-h-screen bg-[#f5f7fb] flex items-center justify-center px-6">
-
-      <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl p-10 relative">
-
-        {/* BOTÓN REGRESAR */}
-        <button
-          onClick={() => navigate("/")}
-          className="
-            absolute
-            top-6
-            left-6
-            text-[#2833a8]
-            hover:text-[#1f2887]
-            transition-all
-            text-xl
-          "
-        >
-          <FaArrowLeft />
-        </button>
-
-        <div className="flex justify-center mb-6">
-          <img
-            src="/iconos/logoUSIL.png"
-            alt=""
-            className="h-20"
-          />
+    <div className="min-h-screen bg-gradient-to-br from-[#6b7280] to-[#4b5563] flex items-center justify-center p-4">
+      <div className="bg-white rounded-lg shadow-2xl w-full max-w-md p-8">
+        
+        {/* HEADER */}
+        <div className="flex flex-col items-center mb-8">
+          <div className="bg-[#6b7280] p-4 rounded-full mb-4">
+            <ShieldAlert size={40} className="text-white" />
+          </div>
+          <h1 className="text-3xl font-bold text-[#6b7280]">Administración</h1>
+          <p className="text-gray-600 text-sm mt-2">Ingresa tus credenciales</p>
         </div>
 
-        <h1 className="text-3xl font-black text-center text-[#2833a8] mb-2">
-          ADMINISTRACIÓN
-        </h1>
-
-        <p className="text-center text-gray-500 mb-8">
-          Iniciar sesión
-        </p>
-
-        <form onSubmit={iniciarSesion} className="space-y-5">
+        {/* FORMULARIO */}
+        <form onSubmit={iniciarSesion} className="space-y-4">
+          
+          {error && (
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg">
+              {error}
+            </div>
+          )}
 
           <div>
-            <label className="text-sm font-semibold text-gray-600">
-              Correo
+            <label className="block text-sm font-bold text-gray-700 mb-2">
+              Correo Electrónico
             </label>
-
-            <div className="flex items-center border rounded-xl px-4 mt-2">
-              <FaUser className="text-gray-400" />
-
+            <div className="flex items-center border-2 border-gray-300 rounded-lg px-4 py-2 focus-within:border-[#6b7280] transition">
+              <Mail size={20} className="text-gray-400" />
               <input
                 type="email"
-                placeholder="Ingrese su correo"
-                className="w-full p-4 outline-none"
+                placeholder="admin@usil.edu.pe"
+                className="w-full pl-3 py-2 outline-none bg-transparent"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
+                required
               />
             </div>
           </div>
 
           <div>
-            <label className="text-sm font-semibold text-gray-600">
+            <label className="block text-sm font-bold text-gray-700 mb-2">
               Contraseña
             </label>
-
-            <div className="flex items-center border rounded-xl px-4 mt-2">
-              <FaLock className="text-gray-400" />
-
+            <div className="flex items-center border-2 border-gray-300 rounded-lg px-4 py-2 focus-within:border-[#6b7280] transition">
+              <Lock size={20} className="text-gray-400" />
               <input
                 type="password"
-                placeholder="Ingrese su contraseña"
-                className="w-full p-4 outline-none"
+                placeholder="••••••••"
+                className="w-full pl-3 py-2 outline-none bg-transparent"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                required
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="
-              w-full
-              bg-[#2833a8]
-              hover:bg-[#1f2887]
-              text-white
-              py-4
-              rounded-xl
-              font-bold
-              transition-all
-            "
+            className="w-full bg-[#6b7280] text-white font-bold py-2 rounded-lg hover:bg-[#4b5563] transition mt-6"
           >
             INGRESAR
           </button>
 
         </form>
+
+        <p className="text-center text-gray-600 text-sm mt-6">
+          <button
+            onClick={() => navigate("/")}
+            className="text-[#6b7280] hover:underline flex items-center justify-center gap-2 w-full"
+          >
+            <ArrowLeft size={16} /> Volver al inicio
+          </button>
+        </p>
       </div>
     </div>
-
   );
 }
